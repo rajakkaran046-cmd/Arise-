@@ -5,9 +5,9 @@
   "display": "standalone",
   "background_color": "#09070f",
   "theme_color": "#7c3aed",
-  "icons": [
+    "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2936/2936886.png",
+      "src": "file_0000000044388211b365b9676a5162ad.png",
       "sizes": "512x512",
       "type": "image/png"
     }
