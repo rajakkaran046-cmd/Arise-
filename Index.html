@@ -1,0 +1,1666 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SYSTEM // IRON ARISE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #06050b;
+      --bg-deep: #0b0914;
+      --accent: #a855f7;
+      --accent-2: #8b5cf6;
+      --accent-light: #c084fc;
+      --accent-glow: rgba(168, 85, 247, 0.55);
+      --border-glow: rgba(139, 92, 246, 0.36);
+    }
+
+    /* RED ALERT MODE (PENALTY QUEST ACTIVE) */
+    body.red-alert {
+      --accent: #ef4444;
+      --accent-2: #dc2626;
+      --accent-light: #fca5a5;
+      --accent-glow: rgba(239, 68, 68, 0.65);
+      --border-glow: rgba(239, 68, 68, 0.55);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    .font-display { font-family: 'Orbitron', 'Rajdhani', sans-serif; }
+    .font-hud { font-family: 'Rajdhani', 'Inter', sans-serif; letter-spacing: 0.06em; }
+
+    .sm-card {
+      background: linear-gradient(160deg, rgba(18, 14, 32, 0.88) 0%, rgba(11, 9, 20, 0.94) 100%);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(192, 132, 252, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease;
+    }
+
+    body.red-alert .sm-card {
+      background: linear-gradient(160deg, rgba(34, 10, 14, 0.9) 0%, rgba(14, 6, 9, 0.95) 100%);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(239, 68, 68, 0.14);
+    }
+
+    .hero-shell {
+      position: relative;
+      border-radius: 20px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, var(--accent) 0%, rgba(139, 92, 246, 0.25) 45%, var(--accent-light) 100%);
+      box-shadow: 0 0 32px var(--accent-glow), 0 14px 36px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-inner {
+      position: relative;
+      border-radius: 19px;
+      overflow: hidden;
+      background: radial-gradient(circle at 78% 36%, rgba(139, 92, 246, 0.32) 0%, rgba(24, 14, 46, 0.93) 48%, rgba(10, 8, 20, 0.98) 100%);
+    }
+
+    body.red-alert .hero-inner {
+      background: radial-gradient(circle at 78% 36%, rgba(239, 68, 68, 0.3) 0%, rgba(36, 10, 16, 0.94) 48%, rgba(12, 6, 9, 0.98) 100%);
+    }
+
+    .hero-notch-bar {
+      position: absolute; top: 0; left: 0; width: 44%; height: 10px;
+      background: linear-gradient(90deg, var(--accent-glow), transparent);
+      border-bottom: 1px solid var(--border-glow);
+      clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .portrait-fade {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 26%, rgba(0,0,0,1) 58%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 26%, rgba(0,0,0,1) 58%);
+    }
+
+    .cta-wrap { position: relative; filter: drop-shadow(0 0 16px var(--accent-glow)); }
+    .cta-border {
+      padding: 2px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-light), var(--accent), var(--accent-2));
+      clip-path: polygon(17px 0%, calc(100% - 17px) 0%, 100% 50%, calc(100% - 17px) 100%, 17px 100%, 0% 50%);
+    }
+    .cta-btn {
+      width: 100%; padding: 15px 20px;
+      background: linear-gradient(90deg, rgba(24, 15, 48, 0.96) 0%, rgba(46, 22, 88, 0.95) 50%, rgba(24, 15, 48, 0.96) 100%);
+      clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+      border: none; color: #ffffff;
+    }
+    body.red-alert .cta-btn {
+      background: linear-gradient(90deg, rgba(45, 10, 14, 0.96) 0%, rgba(92, 16, 22, 0.95) 50%, rgba(45, 10, 14, 0.96) 100%);
+    }
+    .cta-wrap:active { transform: scale(0.98); }
+
+    .violet-glow-text { text-shadow: 0 0 12px var(--accent-glow); }
+    .violet-bar-glow { box-shadow: 0 0 10px var(--accent-glow); }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9990;
+      background: rgba(5, 4, 10, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-scroll { max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+    @keyframes pulseCrimson {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 20px 3px rgba(239, 68, 68, 0.35); }
+    }
+    .crimson-pulse { animation: pulseCrimson 1.6s infinite; }
+
+    @keyframes ariseText {
+      0% { transform: scale(0.65); opacity: 0; letter-spacing: 0.45em; }
+      35% { transform: scale(1.06); opacity: 1; letter-spacing: 0.28em; }
+      100% { transform: scale(1); opacity: 1; letter-spacing: 0.22em; }
+    }
+    .animate-arise { animation: ariseText 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#06050b] text-[#f8fafc] selection:bg-purple-500/30">
+
+  <!-- 0. GLOBAL BACKGROUND / CUSTOM WALLPAPER -->
+  <div id="global-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div id="default-bg-art" class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 10%, rgba(124, 58, 237, 0.24) 0%, rgba(11, 9, 20, 0.94) 50%, #06050b 100%);">
+      <svg viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-50">
+        <defs>
+          <radialGradient id="wisp1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#06050b" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="360" cy="170" rx="180" ry="130" fill="url(#wisp1)" />
+        <ellipse cx="60" cy="750" rx="190" ry="140" fill="url(#wisp1)" />
+      </svg>
+    </div>
+    <img id="custom-wallpaper-img" src="" alt="Custom Wallpaper" class="hidden w-full h-full object-cover object-center" />
+    <div id="bg-dimmer" class="absolute inset-0 bg-[#06050b]" style="opacity: 0.62;"></div>
+  </div>
+
+  <!-- 1. FRONT PAGE (AWAKENING / HUNTER CARD SCREEN) -->
+  <section id="front-page" class="relative z-10 w-full max-w-[460px] min-h-screen flex flex-col px-4 pt-3 pb-7 space-y-3.5">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between py-1">
+      <button type="button" id="btn-open-drawer" aria-label="Open Menu" class="p-2 -ml-2 rounded-lg text-gray-200 hover:text-purple-300 hover:bg-purple-500/10 active:scale-95 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div class="font-display text-sm sm:text-base font-extrabold tracking-wider text-white">
+        SYSTEM <span class="text-purple-400 violet-glow-text">//</span> <span class="text-gray-200">IRON ARISE</span>
+      </div>
+      <button type="button" id="btn-fp-crown-edit" title="Edit Hunter Details" class="p-2 -mr-1 rounded-lg hover:bg-amber-500/15 active:scale-95 transition">
+        <svg class="w-6 h-6 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.55)]" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero Hunter Card -->
+    <div class="hero-shell">
+      <div class="hero-inner p-4 sm:p-5">
+        <div class="hero-notch-bar"></div>
+        <!-- Right Portrait / Shadow Monarch SVG -->
+        <div class="absolute top-0 right-0 w-[55%] h-[82%] pointer-events-none overflow-hidden">
+          <img id="fp-avatar-img" src="" alt="Hunter Avatar" class="hidden w-full h-full object-cover object-top portrait-fade" />
+          <svg id="fp-default-monarch-svg" viewBox="0 0 260 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full portrait-fade">
+            <defs>
+              <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                <stop offset="40%" stop-color="#c084fc" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#581c87" stop-opacity="0.72" />
+                <stop offset="60%" stop-color="#a855f7" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#c084fc" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M40,220 Q65,140 95,125 Q80,75 125,25 Q150,70 175,40 Q210,85 235,55 Q255,120 260,220 Z" fill="url(#flameGrad)" />
+            <path d="M55,220 L85,155 L112,146 L118,128 C100,118 96,95 96,74 C92,55 104,24 134,18 C164,12 188,28 192,58 C196,82 188,108 172,126 L186,144 L238,162 L260,220 Z" fill="#070511" />
+            <path d="M96,65 L78,52 L98,48 L86,32 L110,36 L118,16 L134,28 L152,12 L162,28 L184,22 L182,42 L202,44 L190,62 Z" fill="#070511" />
+            <ellipse cx="127" cy="84" rx="16" ry="7" fill="url(#eyeGlow)" />
+            <path d="M117,83 Q127,79 136,85 Q127,88 117,83 Z" fill="#ffffff" />
+            <ellipse cx="158" cy="81" rx="16" ry="7" fill="url(#eyeGlow)" />
+            <path d="M148,83 Q158,77 167,81 Q158,86 148,83 Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <!-- Left Identity -->
+        <div class="relative z-10 space-y-2 pr-16">
+          <div class="font-hud text-xs font-bold tracking-[0.22em] text-purple-400">SYSTEM</div>
+          <h1 id="fp-name" class="font-display text-2xl font-extrabold text-white tracking-wide leading-none cursor-pointer hover:text-purple-200 transition">HUNTER</h1>
+          <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+            <span id="fp-rank-badge" class="px-2.5 py-0.5 rounded-md border border-gray-500/70 bg-black/50 text-[10px] font-bold tracking-wider text-gray-100">E-RANK</span>
+            <span id="fp-title-badge" class="px-2.5 py-0.5 rounded-md border border-purple-500/75 bg-purple-600/25 text-[10px] font-bold tracking-wider text-purple-200">THE AWAKENED</span>
+          </div>
+          <!-- Unlocked Shadow Army Mini Badges -->
+          <div id="fp-shadows-row" class="flex items-center gap-1.5 flex-wrap pt-0.5"></div>
+        </div>
+
+        <!-- Level & XP Bar -->
+        <div class="relative z-10 mt-5 space-y-1.5">
+          <div class="flex items-end justify-between gap-2">
+            <div id="fp-lvl-text" class="font-display text-base font-extrabold text-white leading-none">Lv.1</div>
+            <div id="fp-macros-text" class="text-xs font-bold text-gray-200">150 P <span class="text-purple-400 mx-0.5">•</span> 2200 kcal</div>
+          </div>
+          <div class="w-full h-2 bg-black/65 rounded-full overflow-hidden border border-purple-500/30">
+            <div id="fp-xp-bar" class="h-full rounded-full bg-gradient-to-r from-violet-500 via-purple-400 to-fuchsia-300 violet-bar-glow transition-all duration-300" style="width: 5%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-semibold">
+            <span id="fp-mode-pill" class="text-purple-300/90">MODE: BODY RECOMP</span>
+            <span id="fp-xp-text" class="text-gray-300">0 / 500 XP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pulsing Red Alert Penalty Banner (Only visible when Penalty Active) -->
+    <button type="button" id="fp-penalty-banner" class="hidden w-full py-3 px-4 rounded-xl bg-red-600/20 border border-red-500 text-red-200 font-hud text-xs font-extrabold tracking-widest text-center crimson-pulse active:scale-98 transition">
+      [ ! ] PENALTY QUEST ACTIVE — CLICK TO SURVIVE
+    </button>
+
+    <!-- 2x2 Stats Grid -->
+    <div class="grid grid-cols-2 gap-2.5">
+      <div class="sm-card rounded-2xl p-3 flex items-center gap-2.5">
+        <div class="shrink-0 text-purple-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" /></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">WEIGHT / GOAL</div>
+          <div id="fp-weight-val" class="text-sm font-extrabold text-white truncate">85 → 75 kg</div>
+        </div>
+      </div>
+
+      <div class="sm-card rounded-2xl p-3 flex items-center gap-2.5">
+        <div class="shrink-0 text-purple-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M6 16v-3m4 3v-6m4 6v-4m4 4V8M5 10l5-4 4 3 5-5" /></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">STREAK</div>
+          <div id="fp-streak-val" class="text-sm font-extrabold text-white truncate">0 DAYS</div>
+        </div>
+      </div>
+
+      <div class="sm-card rounded-2xl p-3 flex items-center gap-2.5">
+        <div class="shrink-0 text-purple-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-14H4a2 2 0 002 4h1m10-4h3a2 2 0 01-2 4h-1M7 4h10v6a5 5 0 01-10 0V4z" /></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">SETS CLEARED</div>
+          <div id="fp-sets-val" class="text-sm font-extrabold text-white truncate">0</div>
+        </div>
+      </div>
+
+      <div class="sm-card rounded-2xl p-3 flex items-center gap-2.5">
+        <div class="shrink-0 text-purple-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V9zm0 3h16M10 12v3h4v-3" /></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">TODAY'S DUNGEON</div>
+          <div id="fp-dungeon-val" class="text-xs font-extrabold text-white truncate">CHEST & TRICEPS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATTRIBUTES -->
+    <div class="space-y-2 pt-0.5">
+      <div class="flex items-center gap-2">
+        <span class="w-1 h-4 rounded-full bg-purple-500 shadow-[0_0_8px_#a855f7]"></span>
+        <h2 class="font-hud text-sm font-bold tracking-[0.14em] text-gray-200 uppercase">ATTRIBUTES</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="sm-card rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+          <span class="text-lg">💪</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-300">STR</span><span id="fp-str-val" class="text-white font-extrabold">10</span></div>
+            <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="fp-str-bar" class="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-400 violet-bar-glow" style="width:12%;"></div></div>
+          </div>
+        </div>
+        <div class="sm-card rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+          <span class="text-lg">⚡</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-300">VIT</span><span id="fp-vit-val" class="text-white font-extrabold">10</span></div>
+            <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="fp-vit-bar" class="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-400 violet-bar-glow" style="width:12%;"></div></div>
+          </div>
+        </div>
+        <div class="sm-card rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+          <span class="text-lg">🎯</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-300">AGI</span><span id="fp-agi-val" class="text-white font-extrabold">10</span></div>
+            <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="fp-agi-bar" class="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-400 violet-bar-glow" style="width:12%;"></div></div>
+          </div>
+        </div>
+        <div class="sm-card rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
+          <span class="text-lg">💜</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-300">REC</span><span id="fp-rec-val" class="text-white font-extrabold">10</span></div>
+            <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="fp-rec-bar" class="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-400 violet-bar-glow" style="width:12%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTER SYSTEM CTA -->
+    <div class="pt-1.5">
+      <div class="cta-wrap">
+        <div class="cta-border">
+          <button type="button" id="btn-enter-system" class="cta-btn flex items-center justify-center gap-3 cursor-pointer">
+            <span class="text-purple-400 font-bold text-lg">╱</span>
+            <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.16em] text-white violet-glow-text">ENTER SYSTEM</span>
+            <span class="text-purple-400 font-bold text-lg">»</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom 3 Pill Buttons -->
+    <div class="grid grid-cols-3 gap-2 pt-0.5">
+      <label class="sm-card rounded-xl py-2.5 px-2 flex items-center justify-center gap-1.5 cursor-pointer hover:border-purple-400/70 active:scale-95 transition">
+        <span class="text-xs">🖼</span>
+        <span class="text-[10px] font-bold tracking-wider text-gray-200">WALLPAPER</span>
+        <input id="fp-input-wallpaper" type="file" accept="image/*" class="hidden" />
+      </label>
+      <label class="sm-card rounded-xl py-2.5 px-2 flex items-center justify-center gap-1.5 cursor-pointer hover:border-purple-400/70 active:scale-95 transition">
+        <span class="text-xs">👤</span>
+        <span class="text-[10px] font-bold tracking-wider text-gray-200">AVATAR</span>
+        <input id="fp-input-avatar" type="file" accept="image/*" class="hidden" />
+      </label>
+      <button type="button" id="btn-fp-reset-img" class="sm-card rounded-xl py-2.5 px-2 flex items-center justify-center gap-1.5 hover:border-rose-400/60 active:scale-95 transition">
+        <span class="text-xs">↺</span>
+        <span class="text-[10px] font-bold tracking-wider text-gray-200">RESET IMG</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. MAIN DASHBOARD (5 TABS: QUEST, RAIDS, FUEL, STATS, SYSTEM) -->
+  <div id="dashboard" class="hidden relative z-10 w-full max-w-[480px] min-h-screen flex-col pb-36">
+    <header class="sticky top-0 z-30 bg-[#070511]/92 backdrop-blur-md border-b border-purple-500/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <button type="button" id="btn-back-card" class="px-3 py-1.5 rounded-lg border border-purple-500/50 bg-purple-500/15 hover:bg-purple-500/25 font-hud text-xs font-bold text-purple-200 active:scale-95 transition">
+        ← CARD
+      </button>
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span id="dash-lvl-pill" class="px-2.5 py-1 rounded-full bg-purple-600/25 border border-purple-400/50 text-xs font-extrabold text-white">Lv.1</span>
+        <span id="dash-rank-pill" class="px-2 py-1 rounded-full bg-black/60 border border-gray-600 text-[10px] font-bold text-purple-200 truncate">E-RANK</span>
+      </div>
+      <button type="button" id="btn-dash-edit" title="Edit Hunter Details" class="p-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 active:scale-95 transition">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content" class="flex-1 px-3.5 pt-3.5 pb-6 space-y-4"></main>
+
+    <!-- Floating Smart Rest Timer (QUEST Tab) -->
+    <div id="rest-timer-bar" class="fixed bottom-[64px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[456px] z-30">
+      <div class="sm-card rounded-2xl px-3 py-2 border-purple-500/45 shadow-[0_0_24px_rgba(139,92,246,0.22)]">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="timer-dot" class="w-2.5 h-2.5 rounded-full bg-gray-600"></span>
+            <div>
+              <div class="text-[9px] font-bold tracking-widest text-purple-300 uppercase">REST TIMER</div>
+              <div id="timer-display" class="font-display text-base font-extrabold text-white leading-none tabular-nums">01:30</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap justify-end">
+            <button type="button" data-preset="60" class="timer-preset px-2 py-1.5 rounded-lg bg-black/60 border border-purple-500/35 text-[10px] font-bold text-gray-200">60s</button>
+            <button type="button" data-preset="90" class="timer-preset px-2 py-1.5 rounded-lg bg-black/60 border border-purple-500/35 text-[10px] font-bold text-gray-200">90s</button>
+            <button type="button" data-preset="120" class="timer-preset px-2 py-1.5 rounded-lg bg-black/60 border border-purple-500/35 text-[10px] font-bold text-gray-200">120s</button>
+            <button type="button" id="btn-timer-toggle" class="px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold">▶</button>
+            <button type="button" id="btn-timer-reset" class="px-2 py-1.5 rounded-lg bg-black/60 border border-gray-700 text-xs font-bold text-gray-400">↺</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5-Tab Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-[#0b0914]/95 backdrop-blur-md border-t border-purple-500/30 px-1.5 py-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-tab="quest" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-sm leading-none mb-0.5">⚔️</span>
+          <span class="font-hud text-[10px] font-bold">QUEST</span>
+        </button>
+        <button type="button" data-tab="raids" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-sm leading-none mb-0.5">👹</span>
+          <span class="font-hud text-[10px] font-bold">RAIDS</span>
+        </button>
+        <button type="button" data-tab="fuel" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-sm leading-none mb-0.5">🥗</span>
+          <span class="font-hud text-[10px] font-bold">FUEL</span>
+        </button>
+        <button type="button" data-tab="stats" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-sm leading-none mb-0.5">📈</span>
+          <span class="font-hud text-[10px] font-bold">STATS</span>
+        </button>
+        <button type="button" data-tab="system" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-sm leading-none mb-0.5">⚙️</span>
+          <span class="font-hud text-[10px] font-bold">SYSTEM</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 3. SLIDE-OUT HAMBURGER DRAWER -->
+  <div id="drawer-overlay" class="modal-backdrop hidden">
+    <div class="w-72 max-w-[82vw] h-full bg-[#0b0914] border-r border-purple-500/35 p-5 flex flex-col justify-between shadow-2xl">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-purple-500/25 pb-3">
+          <div class="font-display text-xs font-extrabold text-white">SYSTEM <span class="text-purple-400">//</span> MENU</div>
+          <button type="button" id="btn-close-drawer" class="p-1.5 text-gray-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <div class="space-y-2">
+          <button type="button" data-drawer-go="edit" class="w-full text-left px-3.5 py-3 rounded-xl sm-card hover:border-purple-400 text-xs font-bold text-amber-300">👑 Edit Hunter Details</button>
+          <button type="button" data-drawer-go="quest" class="w-full text-left px-3.5 py-3 rounded-xl sm-card hover:border-purple-400 text-xs font-bold text-gray-100">⚔️ Daily Quest & Cardio</button>
+          <button type="button" data-drawer-go="raids" class="w-full text-left px-3.5 py-3 rounded-xl sm-card hover:border-purple-400 text-xs font-bold text-purple-300">👹 Boss Raids & Shadow Army</button>
+          <button type="button" data-drawer-go="fuel" class="w-full text-left px-3.5 py-3 rounded-xl sm-card hover:border-purple-400 text-xs font-bold text-gray-100">🥗 Pure-Veg Fuel Tracker</button>
+          <button type="button" data-drawer-go="stats" class="w-full text-left px-3.5 py-3 rounded-xl sm-card hover:border-purple-400 text-xs font-bold text-gray-100">📈 Weight Chart & Calendar</button>
+          <button type="button" data-drawer-go="system" class="w-full text-left px-3.5 py-3 rounded-xl sm-card hover:border-purple-400 text-xs font-bold text-gray-100">⚙️ Wallpaper Studio & Backup</button>
+        </div>
+      </div>
+      <div class="text-[10px] text-slate-500 border-t border-purple-500/20 pt-3">Offline-Ready • Shadow Monarch Edition</div>
+    </div>
+  </div>
+
+  <!-- 4. EDIT HUNTER DETAILS MODAL -->
+  <div id="edit-profile-modal" class="modal-backdrop hidden items-center justify-center p-3">
+    <div class="sm-card modal-scroll rounded-2xl w-full max-w-[430px] p-4 sm:p-5 space-y-3 border-purple-500/50">
+      <div class="flex items-center justify-between border-b border-purple-500/25 pb-2">
+        <h3 class="font-display text-xs font-extrabold text-purple-300 tracking-wider">[ EDIT HUNTER DETAILS ]</h3>
+        <button type="button" id="btn-ep-close" class="p-1 text-gray-400 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Hunter Name</label>
+          <input id="ep-name" type="text" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Title</label>
+          <input id="ep-title" type="text" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Gender</label>
+          <select id="ep-gender" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-2 py-2 text-sm text-white outline-none">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Age</label>
+          <input id="ep-age" type="number" inputmode="numeric" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-2.5 py-2 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Height (cm)</label>
+          <input id="ep-height" type="number" inputmode="numeric" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-2.5 py-2 text-sm text-white outline-none" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Current Weight (kg)</label>
+          <input id="ep-cw" type="number" step="0.1" inputmode="decimal" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Goal Weight (kg)</label>
+          <input id="ep-gw" type="number" step="0.1" inputmode="decimal" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold text-slate-400 uppercase">Activity Level</label>
+        <select id="ep-activity" class="w-full mt-1 bg-[#06050b] border border-purple-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none">
+          <option value="1.55">Moderate (3–5 Days/wk)</option>
+          <option value="1.725">Active (6 Days/wk Gym)</option>
+          <option value="1.9">Very Active (Heavy Training)</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold text-purple-300 uppercase block mb-1.5">Goal Mode (Mifflin-St Jeor Auto-Calc)</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-goal-mode="loss" class="ep-mode-btn p-2 rounded-xl border text-center transition">
+            <div class="text-[10px] font-extrabold">WEIGHT LOSS</div>
+            <div class="text-[9px] text-slate-400">-450 kcal</div>
+          </button>
+          <button type="button" data-goal-mode="recomp" class="ep-mode-btn p-2 rounded-xl border text-center transition">
+            <div class="text-[10px] font-extrabold">BODY RECOMP</div>
+            <div class="text-[9px] text-slate-400">-200 kcal</div>
+          </button>
+          <button type="button" data-goal-mode="gain" class="ep-mode-btn p-2 rounded-xl border text-center transition">
+            <div class="text-[10px] font-extrabold">WEIGHT GAIN</div>
+            <div class="text-[9px] text-slate-400">+350 kcal</div>
+          </button>
+        </div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-purple-600/15 border border-purple-500/40">
+        <div class="flex items-center justify-between text-[10px] font-bold text-purple-300">
+          <span>LIVE AUTO-CALCULATOR</span>
+          <button type="button" id="btn-ep-recalc" class="underline hover:text-white">RECALC</button>
+        </div>
+        <div id="ep-calc-preview" class="text-xs font-bold text-white mt-0.5">BMR: -- • TDEE: --</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Protein Target (g)</label>
+          <input id="ep-pt" type="number" inputmode="numeric" class="w-full mt-1 bg-[#06050b] border border-purple-500/40 rounded-xl px-3 py-2 text-base font-extrabold text-purple-300 outline-none" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-slate-400 uppercase">Calorie Target (kcal)</label>
+          <input id="ep-ct" type="number" inputmode="numeric" class="w-full mt-1 bg-[#06050b] border border-purple-500/40 rounded-xl px-3 py-2 text-base font-extrabold text-white outline-none" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2 border-t border-purple-500/20">
+        <button type="button" id="btn-ep-cancel" class="px-4 py-2 rounded-xl border border-gray-700 text-xs font-bold text-gray-300">CANCEL</button>
+        <button type="button" id="btn-ep-save" class="px-5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 text-white text-xs font-extrabold shadow-[0_0_16px_rgba(168,85,247,0.5)]">SAVE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. GENERIC / DUNGEON CLEARED MODAL -->
+  <div id="generic-modal" class="modal-backdrop hidden items-center justify-center p-4">
+    <div id="generic-modal-box" class="sm-card modal-scroll rounded-2xl w-full max-w-[400px] p-5 space-y-3 border-purple-500/60"></div>
+  </div>
+
+  <!-- 6. FULL-SCREEN "ARISE" OVERLAY ANIMATION -->
+  <div id="arise-overlay" class="fixed inset-0 z-[10005] hidden flex-col items-center justify-center bg-[#04020a]/95 backdrop-blur-md p-6 text-center">
+    <div class="w-40 h-40 rounded-full bg-purple-600/20 blur-2xl absolute"></div>
+    <div class="relative z-10 space-y-3">
+      <div class="font-hud text-xs tracking-[0.35em] text-purple-400 uppercase">[ SHADOW EXTRACTION SUCCESSFUL ]</div>
+      <div class="font-display text-5xl sm:text-6xl font-black text-white violet-glow-text animate-arise">ARISE</div>
+      <div id="arise-shadow-name" class="font-display text-lg font-bold text-purple-300 pt-2">IGRIS HAS JOINED YOUR SHADOW ARMY</div>
+      <div id="arise-shadow-buff" class="text-xs font-bold text-amber-300">+5% STR AURA ACTIVATED</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[10010] pointer-events-none flex flex-col gap-2 w-[calc(100%-32px)] max-w-[400px]"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* === 1. SAFE LOCALSTORAGE === */
+      const memStore = {};
+      const safeStorage = {
+        get(k) {
+          try { const v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+        },
+        set(k, v) {
+          memStore[k] = v;
+          try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+        }
+      };
+      const STATE_KEY = 'iron_arise_monarch_v2';
+      const MEDIA_KEY = 'iron_arise_media_v2';
+
+      /* === 2. CONSTANTS === */
+      const DAYS = [
+        { key: 'mon', short: 'MON', full: 'MONDAY' },
+        { key: 'tue', short: 'TUE', full: 'TUESDAY' },
+        { key: 'wed', short: 'WED', full: 'WEDNESDAY' },
+        { key: 'thu', short: 'THU', full: 'THURSDAY' },
+        { key: 'fri', short: 'FRI', full: 'FRIDAY' },
+        { key: 'sat', short: 'SAT', full: 'SATURDAY' },
+        { key: 'sun', short: 'SUN', full: 'SUNDAY' }
+      ];
+
+      const CARDIO_TYPES = ['Incline Walk', 'Treadmill Jog', 'Cycling', 'Stairmaster', 'Skipping'];
+
+      const BOSSES = [
+        { id: 'igris', name: 'Blood-Red Commander Igris', short: 'IGRIS', title: 'KNIGHT COMMANDER', rank: 'A-RANK BOSS', hp: 5000, buff: '+5% STR Aura', color: '#ef4444' },
+        { id: 'tank', name: 'Ice Bear Alpha Tank', short: 'TANK', title: 'FROST BEAST', rank: 'A-RANK BOSS', hp: 15000, buff: '+5% VIT Aura', color: '#38bdf8' },
+        { id: 'beru', name: 'Ant King Beru', short: 'BERU', title: 'JEJU ISLAND KING', rank: 'S-RANK BOSS', hp: 35000, buff: '+10% AGI Aura', color: '#a855f7' },
+        { id: 'bellion', name: 'Grand-Marshal Bellion', short: 'BELLION', title: 'SHADOW MARSHAL', rank: 'NATIONAL BOSS', hp: 75000, buff: "Monarch's Domain", color: '#fbbf24' }
+      ];
+
+      const VEG_PRESETS = [
+        { name: '50g Soya Chunks', protein: 26, calories: 172 },
+        { name: '100g Paneer', protein: 18, calories: 265 },
+        { name: '1 Bowl Dal', protein: 9, calories: 150 },
+        { name: '1 Bowl Curd/Dahi', protein: 8, calories: 120 },
+        { name: '2 Whole Wheat Rotis', protein: 6, calories: 200 },
+        { name: '2 Besan Chilla', protein: 12, calories: 240 },
+        { name: '1 Bowl Sprouts/Moong', protein: 10, calories: 140 },
+        { name: '50g Roasted Chana', protein: 10, calories: 180 },
+        { name: '1 Glass Milk (250ml)', protein: 8, calories: 150 },
+        { name: '50g Oats + Milk', protein: 13, calories: 280 },
+        { name: '1 Tbsp Peanut Butter', protein: 4, calories: 95 }
+      ];
+
+      function makeEx(name) {
+        return {
+          id: 'ex_' + Math.random().toString(36).slice(2, 9),
+          name,
+          note: '',
+          sets: [{ weight: '', reps: '', done: false }, { weight: '', reps: '', done: false }, { weight: '', reps: '', done: false }]
+        };
+      }
+
+      function getDefaultSplit() {
+        const chestTri = () => [
+          makeEx('Incline Dumbbell Press'), makeEx('Bench Press'), makeEx('Pec Deck Fly'),
+          makeEx('High to Low Cable Fly'), makeEx('Rod Triceps Pushdown'),
+          makeEx('Single Arm Tricep Pushdown'), makeEx('Overhead Extension'), makeEx('Bench Dip')
+        ];
+        const backBi = () => [
+          makeEx('Lat Pulldown'), makeEx('Close Grip Lat Pulldown'), makeEx('T-Bar or Bent-Over Row'),
+          makeEx('Single Arm Row or Cable Row'), makeEx('Biceps Curls'), makeEx('Preacher Curl'), makeEx('Hammer Curl')
+        ];
+        const shLegs = () => [
+          makeEx('Shoulder Press'), makeEx('Side Raises'), makeEx('Rear Delt Fly'),
+          makeEx('Smith Machine Squat'), makeEx('Leg Press'), makeEx('Abductors'),
+          makeEx('Adductor'), makeEx('Hamstring Curl'), makeEx('Leg Extension'), makeEx('Calf Raises')
+        ];
+        return {
+          mon: { title: 'CHEST & TRICEPS', exercises: chestTri() },
+          tue: { title: 'BACK, BICEPS & FOREARMS', exercises: backBi() },
+          wed: { title: 'SHOULDERS, LEGS & ABS', exercises: shLegs() },
+          thu: { title: 'CHEST & TRICEPS', exercises: chestTri() },
+          fri: { title: 'BACK, BICEPS & FOREARMS', exercises: backBi() },
+          sat: { title: 'SHOULDERS, LEGS & ABS', exercises: shLegs() },
+          sun: { title: 'RECOVERY DUNGEON', exercises: [] }
+        };
+      }
+
+      function getDefaultState() {
+        return {
+          profile: {
+            name: 'HUNTER', title: 'THE AWAKENED', gender: 'male', age: 21, height: 175,
+            currentWeight: '85', goalWeight: '75', activity: 1.725, goalMode: 'recomp',
+            proteinTarget: 145, calorieTarget: 2990
+          },
+          level: 1, xp: 0, totalSetsCleared: 0, totalVolumeKg: 0, totalPRs: 0,
+          bossDamagePool: 0, shadows: [], // ['igris', ...]
+          penalty: { active: false, pushups: false, plank: false, cardio: false, lastCheckedDate: '' },
+          cardioLogs: {}, // { 'YYYY-MM-DD': { type, mins } }
+          sideQuests: {}, // { 'YYYY-MM-DD': { protein: false, waterL: 0, waterClaimed: false, clean: false } }
+          sessionStartTs: null, sessionXP: 0, sessionVolume: 0, sessionPRs: 0, sessionBossDmg: 0,
+          soundOn: true,
+          split: getDefaultSplit(),
+          prs: {}, lastSession: {}, history: [], diet: {}, weights: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = safeStorage.get(STATE_KEY);
+          if (!raw) return getDefaultState();
+          const p = JSON.parse(raw);
+          const def = getDefaultState();
+          return { ...def, ...p, profile: { ...def.profile, ...(p.profile || {}) }, penalty: { ...def.penalty, ...(p.penalty || {}) } };
+        } catch (e) { return getDefaultState(); }
+      }
+
+      let state = loadState();
+      let media = { wallpaper: '', avatar: '', applyWholeApp: true, dimmer: 62 };
+      try { const m = safeStorage.get(MEDIA_KEY); if (m) media = { ...media, ...JSON.parse(m) }; } catch (e) {}
+
+      function saveState() { safeStorage.set(STATE_KEY, JSON.stringify(state)); }
+      function saveMedia() { return safeStorage.set(MEDIA_KEY, JSON.stringify(media)); }
+
+      /* === 3. HELPERS, RANKING, MIFFLIN-ST JEOR, AUDIO === */
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function getYesterdayStr() {
+        const d = new Date(); d.setDate(d.getDate() - 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function getCurrentDayKey() {
+        const i = new Date().getDay();
+        return i === 0 ? 'sun' : DAYS[i - 1].key;
+      }
+      function norm(s) { return String(s || '').trim().toLowerCase(); }
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function xpNeeded(lvl) { return 500 + (lvl - 1) * 150; }
+
+      function getRankInfo(lvl) {
+        if (lvl >= 35) return { label: 'SHADOW MONARCH', cls: 'border-purple-400 bg-purple-600/35 text-purple-100' };
+        if (lvl >= 26) return { label: 'NATIONAL LEVEL', cls: 'border-amber-400 bg-amber-500/20 text-amber-200' };
+        if (lvl >= 18) return { label: 'S-RANK', cls: 'border-fuchsia-400 bg-fuchsia-500/25 text-fuchsia-200' };
+        if (lvl >= 13) return { label: 'A-RANK', cls: 'border-rose-400 bg-rose-500/20 text-rose-200' };
+        if (lvl >= 9)  return { label: 'B-RANK', cls: 'border-sky-400 bg-sky-500/20 text-sky-200' };
+        if (lvl >= 6)  return { label: 'C-RANK', cls: 'border-emerald-400 bg-emerald-500/20 text-emerald-200' };
+        if (lvl >= 3)  return { label: 'D-RANK', cls: 'border-indigo-400 bg-indigo-500/20 text-indigo-200' };
+        return { label: 'E-RANK', cls: 'border-gray-500/70 bg-black/50 text-gray-100' };
+      }
+
+      function getModeLabel(m) { return m === 'gain' ? 'WEIGHT GAIN' : m === 'loss' ? 'WEIGHT LOSS' : 'BODY RECOMP'; }
+
+      function calcMifflin(gender, age, height, weight, activity, mode) {
+        const w = Math.max(30, parseFloat(weight) || 75);
+        const h = Math.max(120, parseFloat(height) || 175);
+        const a = Math.max(13, parseFloat(age) || 21);
+        const act = parseFloat(activity) || 1.725;
+        const bmr = Math.round(10 * w + 6.25 * h - 5 * a + (gender === 'female' ? -161 : 5));
+        const tdee = Math.round(bmr * act);
+        let calories = tdee - 200, protein = Math.round(w * 1.7);
+        if (mode === 'loss') { calories = tdee - 450; protein = Math.round(w * 1.8); }
+        else if (mode === 'gain') { calories = tdee + 350; protein = Math.round(w * 1.6); }
+        return { bmr, tdee, calories: Math.max(1200, calories), protein };
+      }
+
+      function getTodaySQ() {
+        const t = getTodayStr();
+        if (!state.sideQuests[t]) state.sideQuests[t] = { protein: false, waterL: 0, waterClaimed: false, clean: false };
+        return state.sideQuests[t];
+      }
+
+      function checkAutoPenalty() {
+        const today = getTodayStr();
+        if (state.penalty.lastCheckedDate === today) return;
+        state.penalty.lastCheckedDate = today;
+        if (state.history.length > 0) {
+          const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
+          const yDay = yDate.getDay(); // 0=Sun
+          const yStr = getYesterdayStr();
+          const hadWork = state.history.some(h => h.date === yStr) || !!state.cardioLogs[yStr];
+          if (yDay !== 0 && !hadWork) {
+            state.penalty = { active: true, pushups: false, plank: false, cardio: false, lastCheckedDate: today };
+          }
+        }
+        saveState();
+      }
+
+      function calculateStreak() {
+        const allDates = [...new Set([...state.history.map(h => h.date), ...Object.keys(state.cardioLogs)])].sort().reverse();
+        if (!allDates.length) return 0;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        let streak = 0;
+        for (let i = 0; i < allDates.length; i++) {
+          const [y, m, d] = allDates[i].split('-').map(Number);
+          const dt = new Date(y, m - 1, d);
+          const diff = Math.round((today - dt) / 86400000);
+          if (i === 0 && diff > 1) return 0;
+          if (i === 0) streak = 1;
+          else {
+            const [py, pm, pd] = allDates[i - 1].split('-').map(Number);
+            const pdt = new Date(py, pm - 1, pd);
+            if (Math.round((pdt - dt) / 86400000) === 1) streak++;
+            else break;
+          }
+        }
+        return streak;
+      }
+
+      function getActiveBoss() {
+        for (let i = 0; i < BOSSES.length; i++) {
+          if (!state.shadows.includes(BOSSES[i].id)) return BOSSES[i];
+        }
+        return null; // All bosses extracted
+      }
+
+      function computeAttributes() {
+        const streak = calculateStreak();
+        const cardioCount = Object.keys(state.cardioLogs).length;
+        const dietDays = Object.keys(state.diet).filter(k => (state.diet[k] || []).length > 0).length;
+        const waterDays = Object.values(state.sideQuests).filter(s => s.waterClaimed).length;
+        let str = 10 + Math.floor(state.totalSetsCleared / 2);
+        let vit = 10 + state.history.length * 2 + dietDays + cardioCount;
+        let agi = 10 + streak * 3 + cardioCount * 2;
+        let rec = 10 + waterDays * 2 + Math.floor(dietDays / 2);
+        if (state.shadows.includes('igris')) str = Math.round(str * 1.05);
+        if (state.shadows.includes('tank')) vit = Math.round(vit * 1.05);
+        if (state.shadows.includes('beru')) agi = Math.round(agi * 1.10);
+        return { str: Math.min(99, str), vit: Math.min(99, vit), agi: Math.min(99, agi), rec: Math.min(99, rec) };
+      }
+
+      function playSound(type) {
+        if (!state.soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const now = ctx.currentTime;
+          if (type === 'arise') {
+            [110, 164.8, 220, 329.6].forEach((freq) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+              osc.connect(gain); gain.connect(ctx.destination);
+              osc.start(now); osc.stop(now + 1.45);
+            });
+            return;
+          }
+          const notes = type === 'levelup' ? [523, 659, 784, 1046] : type === 'timer' ? [880, 660, 880] : [620, 880];
+          notes.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type === 'timer' ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.13, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.14);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.16);
+          });
+        } catch (e) {}
+        if (type === 'timer') { try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {} }
+      }
+
+      function showToast(msg, variant) {
+        const c = document.getElementById('toast-container');
+        if (!c) return;
+        const el = document.createElement('div');
+        const cls = variant === 'pr' ? 'border-amber-400 bg-[#1a1205]/95 text-amber-300'
+                  : variant === 'warn' ? 'border-red-500 bg-[#1f070a]/95 text-red-200'
+                  : 'border-purple-400 bg-[#120c24]/95 text-purple-100';
+        el.className = `px-4 py-2.5 rounded-xl border ${cls} text-xs font-bold text-center shadow-xl`;
+        el.textContent = msg;
+        c.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 2300);
+      }
+
+      function grantXP(amount) {
+        state.xp += amount;
+        state.sessionXP = (state.sessionXP || 0) + amount;
+        let leveled = false;
+        while (state.xp >= xpNeeded(state.level)) {
+          state.xp -= xpNeeded(state.level);
+          state.level++;
+          leveled = true;
+        }
+        saveState();
+        updateFrontPage();
+        updateDashHeader();
+        if (leveled) {
+          playSound('levelup');
+          showToast(`⚡ LEVEL UP! Lv.${state.level} (${getRankInfo(state.level).label})`, 'pr');
+        }
+      }
+
+      function dealBossDamage(dmg) {
+        if (!dmg || dmg <= 0) return;
+        state.bossDamagePool = (state.bossDamagePool || 0) + dmg;
+        state.sessionBossDmg = (state.sessionBossDmg || 0) + dmg;
+        saveState();
+      }
+
+      /* === 4. UI STATE & TIMERS === */
+      let activeTab = 'quest';
+      let selectedDay = getCurrentDayKey();
+      let selectedDietDate = getTodayStr();
+      let calMonth = new Date().getMonth();
+      let calYear = new Date().getFullYear();
+      let openNotes = {};
+      let epSelectedMode = state.profile.goalMode || 'recomp';
+
+      // Rest Timer
+      let timerSec = 90, timerRunning = false, timerInt = null;
+      // Cardio Timer
+      let cardioType = CARDIO_TYPES[0];
+      let cardioMins = 12;
+      let cardioSecLeft = 12 * 60;
+      let cardioRunning = false;
+      let cardioInt = null;
+
+      function updateRestTimerUI() {
+        const m = Math.floor(timerSec / 60), s = timerSec % 60;
+        const d = document.getElementById('timer-display');
+        const dot = document.getElementById('timer-dot');
+        const btn = document.getElementById('btn-timer-toggle');
+        if (d) d.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        if (dot) dot.className = `w-2.5 h-2.5 rounded-full ${timerRunning ? 'bg-purple-400 animate-pulse' : 'bg-gray-600'}`;
+        if (btn) btn.textContent = timerRunning ? '❚❚' : '▶';
+      }
+
+      function startRestTimer(sec) {
+        clearInterval(timerInt);
+        timerSec = Math.max(0, sec);
+        timerRunning = true;
+        updateRestTimerUI();
+        timerInt = setInterval(() => {
+          if (timerSec > 0) {
+            timerSec--; updateRestTimerUI();
+            if (timerSec === 0) {
+              clearInterval(timerInt); timerRunning = false; updateRestTimerUI();
+              playSound('timer'); showToast('⚡ REST COMPLETE — NEXT SET!', 'pr');
+            }
+          }
+        }, 1000);
+      }
+
+      function updateCardioTimerText() {
+        const el = document.getElementById('cardio-timer-disp');
+        if (!el) return;
+        const m = Math.floor(cardioSecLeft / 60), s = cardioSecLeft % 60;
+        el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function toggleCardioTimer() {
+        if (cardioRunning) {
+          clearInterval(cardioInt); cardioRunning = false; renderTab();
+        } else {
+          if (cardioSecLeft <= 0) cardioSecLeft = cardioMins * 60;
+          cardioRunning = true; renderTab();
+          cardioInt = setInterval(() => {
+            if (cardioSecLeft > 0) {
+              cardioSecLeft--; updateCardioTimerText();
+              if (cardioSecLeft === 0) {
+                clearInterval(cardioInt); cardioRunning = false;
+                playSound('timer'); showToast('🔥 CARDIO TIMER FINISHED! Tap Complete!', 'pr');
+                renderTab();
+              }
+            }
+          }, 1000);
+        }
+      }
+
+      /* === 5. FRONT PAGE, RED ALERT & MEDIA === */
+      function applyMediaUI() {
+        document.body.classList.toggle('red-alert', !!state.penalty.active);
+        const bgLayer = document.getElementById('global-bg-layer');
+        const wpImg = document.getElementById('custom-wallpaper-img');
+        const defBg = document.getElementById('default-bg-art');
+        const dimmer = document.getElementById('bg-dimmer');
+        const onFront = !document.getElementById('front-page').classList.contains('hidden');
+
+        if (bgLayer) bgLayer.classList.toggle('hidden', !onFront && !media.applyWholeApp);
+        if (wpImg && defBg) {
+          if (media.wallpaper) { wpImg.src = media.wallpaper; wpImg.classList.remove('hidden'); defBg.classList.add('hidden'); }
+          else { wpImg.classList.add('hidden'); defBg.classList.remove('hidden'); }
+        }
+        if (dimmer) dimmer.style.opacity = String(Math.max(30, Math.min(90, Number(media.dimmer) || 62)) / 100);
+        const avImg = document.getElementById('fp-avatar-img');
+        const avSvg = document.getElementById('fp-default-monarch-svg');
+        if (avImg && avSvg) {
+          if (media.avatar) { avImg.src = media.avatar; avImg.classList.remove('hidden'); avSvg.classList.add('hidden'); }
+          else { avImg.classList.add('hidden'); avSvg.classList.remove('hidden'); }
+        }
+      }
+
+      function updateFrontPage() {
+        const p = state.profile;
+        const rank = getRankInfo(state.level);
+        const needed = xpNeeded(state.level);
+        const pct = Math.max(4, Math.min(100, Math.round((state.xp / needed) * 100)));
+        const attrs = computeAttributes();
+        const todayKey = getCurrentDayKey();
+        const latestW = state.weights.length ? [...state.weights].sort((a, b) => b.date.localeCompare(a.date))[0].weight : p.currentWeight;
+
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('fp-name', p.name || 'HUNTER');
+        setTxt('fp-title-badge', p.title || 'THE AWAKENED');
+        setTxt('fp-lvl-text', `Lv.${state.level}`);
+        setTxt('fp-xp-text', `${state.xp} / ${needed} XP`);
+        setTxt('fp-mode-pill', `MODE: ${getModeLabel(p.goalMode)}`);
+        setTxt('fp-weight-val', latestW ? `${latestW} → ${p.goalWeight || '--'} kg` : '-- kg');
+        setTxt('fp-streak-val', `${calculateStreak()} DAYS`);
+        setTxt('fp-sets-val', String(state.totalSetsCleared));
+        setTxt('fp-dungeon-val', state.split[todayKey] ? state.split[todayKey].title : 'TRAINING');
+
+        const macrosEl = document.getElementById('fp-macros-text');
+        if (macrosEl) macrosEl.innerHTML = `${p.proteinTarget} P <span class="text-purple-400 mx-0.5">•</span> ${p.calorieTarget} kcal`;
+
+        const rankEl = document.getElementById('fp-rank-badge');
+        if (rankEl) { rankEl.textContent = rank.label; rankEl.className = `px-2.5 py-0.5 rounded-md border text-[10px] font-bold tracking-wider ${rank.cls}`; }
+
+        const shadowsRow = document.getElementById('fp-shadows-row');
+        if (shadowsRow) {
+          shadowsRow.innerHTML = state.shadows.map(id => {
+            const b = BOSSES.find(x => x.id === id);
+            return b ? `<span class="px-1.5 py-0.5 rounded bg-purple-900/60 border border-purple-400/60 text-[9px] font-extrabold text-purple-200">⚔ ${b.short}</span>` : '';
+          }).join('');
+        }
+
+        const pb = document.getElementById('fp-penalty-banner');
+        if (pb) pb.classList.toggle('hidden', !state.penalty.active);
+
+        const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = `${w}%`; };
+        setW('fp-xp-bar', pct);
+        setTxt('fp-str-val', String(attrs.str)); setW('fp-str-bar', attrs.str);
+        setTxt('fp-vit-val', String(attrs.vit)); setW('fp-vit-bar', attrs.vit);
+        setTxt('fp-agi-val', String(attrs.agi)); setW('fp-agi-bar', attrs.agi);
+        setTxt('fp-rec-val', String(attrs.rec)); setW('fp-rec-bar', attrs.rec);
+
+        applyMediaUI();
+      }
+
+      function updateDashHeader() {
+        const r = getRankInfo(state.level);
+        const l = document.getElementById('dash-lvl-pill');
+        const rk = document.getElementById('dash-rank-pill');
+        if (l) l.textContent = `Lv.${state.level}`;
+        if (rk) rk.textContent = r.label;
+      }
+
+      function openDashboard(tab) {
+        if (!state.sessionStartTs) state.sessionStartTs = Date.now();
+        document.getElementById('front-page').classList.add('hidden');
+        const db = document.getElementById('dashboard');
+        db.classList.remove('hidden'); db.classList.add('flex');
+        applyMediaUI(); updateDashHeader(); switchTab(tab || activeTab);
+      }
+
+      function openFrontPage() {
+        const db = document.getElementById('dashboard');
+        db.classList.add('hidden'); db.classList.remove('flex');
+        document.getElementById('front-page').classList.remove('hidden');
+        updateFrontPage(); window.scrollTo({ top: 0 });
+      }
+
+      /* === 6. IMAGE UPLOAD (CANVAS COMPRESSION) === */
+      function handleImageUpload(type, e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const maxDim = type === 'wallpaper' ? 1080 : 480;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const c = document.createElement('canvas'); c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              media[type] = c.toDataURL('image/jpeg', 0.72);
+              const ok = saveMedia(); applyMediaUI(); playSound('beep');
+              showToast(ok ? `✨ ${type.toUpperCase()} UPDATED` : 'Applied (session only)', ok ? 'info' : 'warn');
+            } catch (err) { showToast('Failed to process image', 'warn'); }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      }
+
+      /* === 7. EDIT HUNTER DETAILS MODAL === */
+      function highlightGoalBtns() {
+        document.querySelectorAll('.ep-mode-btn').forEach(btn => {
+          const active = btn.getAttribute('data-goal-mode') === epSelectedMode;
+          btn.className = `ep-mode-btn p-2 rounded-xl border text-center transition ${
+            active ? 'border-purple-400 bg-purple-600/30 text-white' : 'border-purple-500/25 bg-[#06050b] text-gray-300'
+          }`;
+        });
+      }
+      function runLiveCalc(updateInputs) {
+        const c = calcMifflin(
+          document.getElementById('ep-gender').value,
+          document.getElementById('ep-age').value,
+          document.getElementById('ep-height').value,
+          document.getElementById('ep-cw').value,
+          document.getElementById('ep-activity').value,
+          epSelectedMode
+        );
+        document.getElementById('ep-calc-preview').textContent = `BMR: ${c.bmr} • TDEE: ${c.tdee} → ${c.calories} kcal / ${c.protein}g P`;
+        if (updateInputs) {
+          document.getElementById('ep-pt').value = c.protein;
+          document.getElementById('ep-ct').value = c.calories;
+        }
+      }
+      function openEditProfileModal() {
+        const p = state.profile;
+        epSelectedMode = p.goalMode || 'recomp';
+        document.getElementById('ep-name').value = p.name || 'HUNTER';
+        document.getElementById('ep-title').value = p.title || 'THE AWAKENED';
+        document.getElementById('ep-gender').value = p.gender || 'male';
+        document.getElementById('ep-age').value = p.age || 21;
+        document.getElementById('ep-height').value = p.height || 175;
+        document.getElementById('ep-cw').value = p.currentWeight || '85';
+        document.getElementById('ep-gw').value = p.goalWeight || '75';
+        document.getElementById('ep-activity').value = String(p.activity || 1.725);
+        document.getElementById('ep-pt').value = p.proteinTarget || 145;
+        document.getElementById('ep-ct').value = p.calorieTarget || 2990;
+        highlightGoalBtns(); runLiveCalc(false);
+        const m = document.getElementById('edit-profile-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      }
+      function closeEditProfileModal() {
+        const m = document.getElementById('edit-profile-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      }
+      function saveEditProfile() {
+        const cw = (document.getElementById('ep-cw').value || '').trim();
+        state.profile = {
+          name: (document.getElementById('ep-name').value || '').trim().toUpperCase() || 'HUNTER',
+          title: (document.getElementById('ep-title').value || '').trim().toUpperCase() || 'THE AWAKENED',
+          gender: document.getElementById('ep-gender').value || 'male',
+          age: parseInt(document.getElementById('ep-age').value, 10) || 21,
+          height: parseInt(document.getElementById('ep-height').value, 10) || 175,
+          currentWeight: cw,
+          goalWeight: (document.getElementById('ep-gw').value || '').trim(),
+          activity: parseFloat(document.getElementById('ep-activity').value) || 1.725,
+          goalMode: epSelectedMode,
+          proteinTarget: parseInt(document.getElementById('ep-pt').value, 10) || 145,
+          calorieTarget: parseInt(document.getElementById('ep-ct').value, 10) || 2200
+        };
+        if (cw && parseFloat(cw) > 0) {
+          const t = getTodayStr();
+          state.weights = state.weights.filter(w => w.date !== t);
+          state.weights.push({ date: t, weight: parseFloat(cw) });
+        }
+        saveState(); closeEditProfileModal(); updateFrontPage(); updateDashHeader(); renderTab();
+        playSound('beep'); showToast('👑 Hunter Profile & Targets Saved!');
+      }
+
+      /* === 8. TAB RENDERERS === */
+      function isSetPR(exName, weight, reps) {
+        const w = parseFloat(weight), r = parseInt(reps, 10);
+        if (!w || !r || w <= 0 || r <= 0) return false;
+        const pr = state.prs[norm(exName)];
+        if (!pr) return true;
+        return w > pr.maxWeight || (w === pr.maxWeight && r > pr.bestReps) || (w * r) > pr.bestVolume;
+      }
+
+      function renderQuestTab() {
+        const dayData = state.split[selectedDay];
+        const today = getTodayStr();
+        const cardioDone = !!state.cardioLogs[today];
+        const sq = getTodaySQ();
+        const todayDietP = (state.diet[today] || []).reduce((s, x) => s + Number(x.protein || 0), 0);
+        const proteinHit = sq.protein || todayDietP >= (state.profile.proteinTarget || 145);
+        const waterPct = Math.min(100, Math.round(((sq.waterL || 0) / 3.5) * 100));
+        const cm = Math.floor(cardioSecLeft / 60), cs = cardioSecLeft % 60;
+
+        let html = '';
+
+        // 1. PENALTY QUEST RED ALERT CARD
+        if (state.penalty.active) {
+          const p = state.penalty;
+          html += `
+            <div class="rounded-2xl p-4 bg-red-950/80 border-2 border-red-500 space-y-3 crimson-pulse">
+              <div class="flex items-center justify-between">
+                <div class="font-display text-xs font-black text-red-300 tracking-wider">[ ! ] PENALTY QUEST: SURVIVE</div>
+                <span class="px-2 py-0.5 rounded bg-red-500 text-white text-[9px] font-extrabold">RED ALERT</span>
+              </div>
+              <p class="text-[11px] text-red-200">You missed your dungeon yesterday. Complete all 3 survival tasks to clear Red Alert, save your streak & earn +100 XP.</p>
+              <div class="space-y-2">
+                ${[
+                  { k: 'pushups', label: '50 Pushups' },
+                  { k: 'plank', label: '2 Min Plank' },
+                  { k: 'cardio', label: '15 Min Cardio' }
+                ].map(t => `
+                  <button type="button" data-action="toggle-penalty" data-pk="${t.k}" class="w-full flex items-center gap-3 p-2.5 rounded-xl border ${p[t.k] ? 'border-emerald-400 bg-emerald-950/50 text-emerald-200' : 'border-red-500/50 bg-black/50 text-red-100'} text-xs font-bold">
+                    <span class="w-5 h-5 rounded flex items-center justify-center ${p[t.k] ? 'bg-emerald-500 text-black' : 'border border-red-400'}">${p[t.k] ? '✓' : ''}</span>
+                    <span class="${p[t.k] ? 'line-through opacity-75' : ''}">${t.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. DAY SELECTOR
+        html += `
+          <div class="grid grid-cols-7 gap-1 sm-card p-1.5 rounded-2xl">
+            ${DAYS.map(d => `
+              <button type="button" data-action="select-day" data-day="${d.key}" class="py-2 rounded-xl font-hud text-[10px] font-bold transition ${
+                d.key === selectedDay ? 'bg-purple-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.5)]' : 'text-slate-400 hover:text-purple-200'
+              }">${d.short}</button>
+            `).join('')}
+          </div>
+        `;
+
+        // 3. DEDICATED DAILY 10-15 MIN CARDIO MODULE
+        html += `
+          <div class="sm-card rounded-2xl p-4 space-y-3 border-purple-400/50">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-display text-xs font-extrabold text-purple-300 tracking-wider">⚡ DAILY 10–15 MIN CARDIO</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">+75 XP • +AGI & VIT • 500 Boss DMG</div>
+              </div>
+              ${cardioDone ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-[10px] font-extrabold text-emerald-300">✓ CLEARED</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <select data-action="cardio-type" class="bg-black/60 border border-purple-500/35 rounded-xl px-2.5 py-2 text-xs font-bold text-white outline-none">
+                ${CARDIO_TYPES.map(ct => `<option value="${ct}" ${ct === cardioType ? 'selected' : ''}>${ct}</option>`).join('')}
+              </select>
+              <div class="grid grid-cols-3 gap-1">
+                ${[10, 12, 15].map(m => `
+                  <button type="button" data-action="cardio-dur" data-mins="${m}" class="rounded-xl text-[10px] font-extrabold border transition ${
+                    cardioMins === m ? 'bg-purple-600 border-purple-400 text-white' : 'bg-black/60 border-purple-500/30 text-slate-300'
+                  }">${m}M</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-black/55 border border-purple-500/25 rounded-xl px-3.5 py-2.5">
+              <div id="cardio-timer-disp" class="font-display text-2xl font-black text-white tabular-nums">${String(cm).padStart(2, '0')}:${String(cs).padStart(2, '0')}</div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="cardio-toggle" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold">${cardioRunning ? 'PAUSE' : 'START'}</button>
+                <button type="button" data-action="cardio-reset" class="px-2.5 py-1.5 rounded-lg bg-black/70 border border-gray-700 text-xs font-bold text-gray-300">↺</button>
+              </div>
+            </div>
+
+            <button type="button" data-action="complete-cardio" ${cardioDone ? 'disabled' : ''} class="w-full py-2.5 rounded-xl font-hud text-xs font-extrabold tracking-wider transition ${
+              cardioDone ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 cursor-default' : 'bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)] active:scale-98'
+            }">
+              ${cardioDone ? `✓ DAILY CARDIO LOGGED (${state.cardioLogs[today].type} • ${state.cardioLogs[today].mins}m)` : '[ COMPLETE DAILY CARDIO (+75 XP) ]'}
+            </button>
+          </div>
+        `;
+
+        // 4. DAILY SIDE QUESTS PANEL
+        html += `
+          <div class="sm-card rounded-2xl p-4 space-y-2.5">
+            <div class="font-hud text-xs font-extrabold tracking-widest text-purple-300 uppercase">📜 DAILY SIDE QUESTS</div>
+
+            <div class="flex items-center justify-between bg-black/45 border ${cardioDone ? 'border-emerald-500/40' : 'border-purple-500/20'} rounded-xl px-3 py-2">
+              <span class="text-xs font-semibold ${cardioDone ? 'line-through text-emerald-300' : 'text-gray-200'}">1. Daily 10–15 min Cardio (+75 XP)</span>
+              <span class="text-xs font-extrabold ${cardioDone ? 'text-emerald-400' : 'text-slate-500'}">${cardioDone ? '✓' : 'AUTO'}</span>
+            </div>
+
+            <button type="button" data-action="sq-protein" class="w-full flex items-center justify-between bg-black/45 border ${proteinHit ? 'border-emerald-500/40' : 'border-purple-500/20'} rounded-xl px-3 py-2 text-left">
+              <span class="text-xs font-semibold ${proteinHit ? 'line-through text-emerald-300' : 'text-gray-200'}">2. Hit Daily Protein Target (+50 XP)</span>
+              <span class="text-xs font-extrabold ${proteinHit ? 'text-emerald-400' : 'text-purple-300'}">${proteinHit ? '✓' : 'TAP'}</span>
+            </button>
+
+            <div class="bg-black/45 border ${sq.waterClaimed ? 'border-emerald-500/40' : 'border-purple-500/20'} rounded-xl px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold ${sq.waterClaimed ? 'line-through text-emerald-300' : 'text-gray-200'}">3. Hydration: ${(sq.waterL || 0).toFixed(1)} / 3.5L (+30 XP)</span>
+                <button type="button" data-action="sq-water" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/50 text-[10px] font-extrabold text-sky-300 active:scale-95">+0.5L 💧</button>
+              </div>
+              <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all" style="width:${waterPct}%;"></div>
+              </div>
+            </div>
+
+            <button type="button" data-action="sq-clean" class="w-full flex items-center justify-between bg-black/45 border ${sq.clean ? 'border-emerald-500/40' : 'border-purple-500/20'} rounded-xl px-3 py-2 text-left">
+              <span class="text-xs font-semibold ${sq.clean ? 'line-through text-emerald-300' : 'text-gray-200'}">4. No Sugar / Clean Pure-Veg Day (+40 XP)</span>
+              <span class="text-xs font-extrabold ${sq.clean ? 'text-emerald-400' : 'text-purple-300'}">${sq.clean ? '✓' : 'TAP'}</span>
+            </button>
+          </div>
+        `;
+
+        // 5. DUNGEON HEADER & EXERCISES
+        html += `
+          <div class="sm-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold tracking-widest text-purple-400">${DAYS.find(d => d.key === selectedDay).full} DUNGEON</div>
+              <h2 class="font-hud text-base font-extrabold text-white mt-0.5">${esc(dayData.title)}</h2>
+            </div>
+            ${selectedDay !== 'sun' ? `<button type="button" data-action="open-add-ex" class="px-3 py-1.5 rounded-xl bg-purple-600/25 border border-purple-400/50 text-[11px] font-bold text-purple-200 shrink-0">+ Exercise</button>` : ''}
+          </div>
+        `;
+
+        if (selectedDay === 'sun') {
+          html += `
+            <div class="sm-card rounded-2xl p-5 text-center space-y-2.5">
+              <div class="text-3xl">🧘</div>
+              <div class="font-hud text-base font-extrabold text-purple-300">RECOVERY DUNGEON</div>
+              <p class="text-xs text-slate-300">Light mobility, stretching, optional 10–15 min walk above, and hitting your pure-veg protein target.</p>
+            </div>
+          `;
+        } else {
+          dayData.exercises.forEach((ex, exIdx) => {
+            const pr = state.prs[norm(ex.name)];
+            const last = state.lastSession[norm(ex.name)];
+            const hitPR = ex.sets.some(s => s.done && isSetPR(ex.name, s.weight, s.reps));
+            const noteOpen = !!openNotes[ex.id];
+
+            html += `
+              <div class="sm-card rounded-2xl p-3.5 space-y-2.5 ${hitPR ? 'border-amber-400/80' : ''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="text-sm font-bold text-white">${esc(ex.name)}</h3>
+                      ${hitPR ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400 text-[10px] font-extrabold text-amber-300">🏆 PR!</span>` : ''}
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-0.5 flex flex-wrap gap-2">
+                      <span class="text-purple-300/90">${last ? `Last: ${esc(last.summary)}` : 'No previous log'}</span>
+                      ${pr ? `<span class="text-amber-300 font-semibold">• PR: ${pr.maxWeight}kg × ${pr.bestReps}</span>` : ''}
+                    </div>
+                  </div>
+                  <button type="button" data-action="del-ex" data-ex="${exIdx}" class="px-2 py-1 rounded-lg bg-black/50 text-slate-400 hover:text-rose-400 text-xs">✕</button>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold text-slate-500 text-center uppercase">
+                    <div class="col-span-2">Set</div><div class="col-span-4">Weight (kg)</div><div class="col-span-3">Reps</div><div class="col-span-3">Done</div>
+                  </div>
+                  ${ex.sets.map((s, sIdx) => `
+                    <div class="grid grid-cols-12 gap-1.5 items-center p-1 rounded-xl border ${s.done ? 'border-purple-400/60 bg-purple-600/20' : 'border-purple-500/15 bg-black/45'}">
+                      <div class="col-span-2 text-center text-xs font-bold ${s.done ? 'text-purple-200' : 'text-slate-400'}">${sIdx + 1}</div>
+                      <div class="col-span-4">
+                        <input type="number" step="0.5" inputmode="decimal" placeholder="kg" value="${esc(s.weight)}"
+                          data-action="set-field" data-ex="${exIdx}" data-set="${sIdx}" data-field="weight"
+                          class="w-full bg-[#0b0914] border border-purple-500/25 rounded-lg py-1.5 text-center text-sm font-bold text-white outline-none" />
+                      </div>
+                      <div class="col-span-3">
+                        <input type="number" inputmode="numeric" placeholder="reps" value="${esc(s.reps)}"
+                          data-action="set-field" data-ex="${exIdx}" data-set="${sIdx}" data-field="reps"
+                          class="w-full bg-[#0b0914] border border-purple-500/25 rounded-lg py-1.5 text-center text-sm font-bold text-white outline-none" />
+                      </div>
+                      <div class="col-span-3 flex items-center gap-1">
+                        <button type="button" data-action="toggle-set" data-ex="${exIdx}" data-set="${sIdx}" class="flex-1 h-8 rounded-lg font-bold text-sm flex items-center justify-center active:scale-95 transition ${
+                          s.done ? 'bg-purple-500 text-white shadow-[0_0_10px_rgba(168,85,247,0.6)]' : 'bg-[#1a152e] border border-purple-500/35 text-purple-300'
+                        }">✓</button>
+                        ${ex.sets.length > 1 ? `<button type="button" data-action="rem-set" data-ex="${exIdx}" data-set="${sIdx}" class="w-5 h-8 text-slate-500 hover:text-rose-400 text-xs">−</button>` : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-0.5">
+                  <button type="button" data-action="add-set" data-ex="${exIdx}" class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-[11px] font-bold text-purple-300">+ Add Set</button>
+                  <button type="button" data-action="toggle-note" data-ex-id="${ex.id}" class="px-2.5 py-1 rounded-lg bg-black/40 border border-purple-500/20 text-[11px] font-semibold ${ex.note ? 'text-amber-300' : 'text-slate-400'}">
+                    📝 ${ex.note ? 'Note Saved' : 'Form Note'} ${noteOpen ? '▲' : '▼'}
+                  </button>
+                </div>
+                ${noteOpen ? `<textarea rows="2" placeholder="Weak side cues, machine pin setting..." data-action="ex-note" data-ex="${exIdx}" class="w-full bg-[#06050b] border border-purple-500/30 rounded-xl p-2 text-xs text-gray-200 outline-none resize-none">${esc(ex.note)}</textarea>` : ''}
+              </div>
+            `;
+          });
+
+          html += `
+            <div class="pt-1 pb-12">
+              <button type="button" data-action="complete-dungeon" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-500 hover:from-violet-500 hover:to-purple-400 text-white font-display text-xs sm:text-sm font-extrabold tracking-widest shadow-[0_0_24px_rgba(168,85,247,0.45)] active:scale-[0.98] transition">
+                [ COMPLETE DUNGEON ]
+              </button>
+            </div>
+          `;
+        }
+        return html;
+      }
+
+      function renderRaidsTab() {
+        const boss = getActiveBoss();
+        let bossCardHtml = '';
+        if (boss) {
+          const dmg = Math.min(boss.hp, Math.round(state.bossDamagePool || 0));
+          const hpLeft = Math.max(0, boss.hp - dmg);
+          const hpPct = Math.round((hpLeft / boss.hp) * 100);
+          const defeated = hpLeft <= 0;
+
+          bossCardHtml = `
+            <div class="sm-card rounded-2xl p-5 space-y-4 border-purple-500/50 text-center relative overflow-hidden">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-red-500/20 border border-red-400/60 text-red-300">${boss.rank}</span>
+                <span class="text-purple-300">REWARD: ${boss.buff}</span>
+              </div>
+
+              <!-- Custom Boss Silhouette SVG -->
+              <div class="w-28 h-28 mx-auto rounded-full bg-black/60 border-2 flex items-center justify-center relative" style="border-color:${boss.color}; box-shadow:0 0 28px ${boss.color}55;">
+                <svg viewBox="0 0 100 100" class="w-20 h-20">
+                  <path d="M25,88 L35,55 L50,45 L65,55 L75,88 Z" fill="#120d21" />
+                  <path d="M35,45 C35,22 65,22 65,45 L58,56 L42,56 Z" fill="#090614" stroke="${boss.color}" stroke-width="2" />
+                  <path d="M50,12 L56,28 L44,28 Z" fill="${boss.color}" />
+                  <circle cx="43" cy="40" r="3" fill="${boss.color}" />
+                  <circle cx="57" cy="40" r="3" fill="${boss.color}" />
+                </svg>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-bold tracking-[0.22em] text-slate-400">${boss.title}</div>
+                <h2 class="font-display text-lg font-black text-white mt-0.5">${boss.name}</h2>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-red-400">BOSS HP</span>
+                  <span class="text-white">${hpLeft.toLocaleString()} / ${boss.hp.toLocaleString()} kg</span>
+                </div>
+                <div class="w-full h-3 bg-black/75 rounded-full overflow-hidden border border-red-500/40">
+                  <div class="h-full bg-gradient-to-r from-red-600 via-rose-500 to-purple-500 transition-all duration-300" style="width:${hpPct}%;"></div>
+                </div>
+                <div class="text-[10px] text-slate-400">Lift weights & complete Daily Cardio to deal Boss Damage!</div>
+              </div>
+
+              ${defeated ? `
+                <button type="button" data-action="arise-boss" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-700 text-white font-display text-base font-black tracking-[0.25em] shadow-[0_0_30px_rgba(168,85,247,0.85)] animate-pulse active:scale-95 transition">
+                  [ ARISE ]
+                </button>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          bossCardHtml = `
+            <div class="sm-card rounded-2xl p-6 text-center space-y-2 border-amber-400/60">
+              <div class="text-3xl">👑</div>
+              <div class="font-display text-base font-black text-amber-300">ALL RAID BOSSES CONQUERED</div>
+              <p class="text-xs text-slate-300">You stand at the pinnacle as the Shadow Monarch. Your Shadow Army is complete!</p>
+            </div>
+          `;
+        }
+
+        return `
+          ${bossCardHtml}
+          <div class="sm-card rounded-2xl p-4 space-y-3">
+            <div class="font-display text-xs font-extrabold text-purple-300 tracking-wider">SHADOW ARMY (${state.shadows.length} / ${BOSSES.length})</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${BOSSES.map(b => {
+                const owned = state.shadows.includes(b.id);
+                return `
+                  <div class="rounded-xl p-3 border ${owned ? 'border-purple-400/70 bg-purple-900/25' : 'border-gray-800 bg-black/45 opacity-55'}">
+                    <div class="flex items-center justify-between">
+                      <span class="font-display text-xs font-extrabold ${owned ? 'text-white' : 'text-slate-500'}">${b.short}</span>
+                      <span class="text-[10px]">${owned ? '⚔️' : '🔒'}</span>
+                    </div>
+                    <div class="text-[10px] font-bold mt-1 ${owned ? 'text-purple-300' : 'text-slate-500'}">${b.buff}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFuelTab() {
+        const logs = state.diet[selectedDietDate] || [];
+        const totalP = Math.round(logs.reduce((s, x) => s + Number(x.protein || 0), 0) * 10) / 10;
+        const totalC = logs.reduce((s, x) => s + Number(x.calories || 0), 0);
+        const tP = state.profile.proteinTarget || 145;
+        const tC = state.profile.calorieTarget || 2200;
+        const pPct = Math.min(100, Math.round((totalP / tP) * 100));
+        const cPct = Math.min(100, Math.round((totalC / tC) * 100));
+
+        return `
+          <div class="sm-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h2 class="font-display text-sm font-extrabold text-white">PURE-VEG FUEL</h2>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="px-2 py-0.5 rounded-md bg-purple-600/25 border border-purple-400/60 text-[10px] font-bold text-purple-200">[ MODE: ${getModeLabel(state.profile.goalMode)} ]</span>
+                  <button type="button" data-action="open-edit-profile" class="px-2 py-0.5 rounded-md border border-amber-400/50 bg-amber-500/15 text-[10px] font-bold text-amber-300">EDIT</button>
+                </div>
+              </div>
+              <input type="date" value="${selectedDietDate}" data-action="diet-date" class="bg-black/60 border border-purple-500/35 rounded-lg px-2 py-1 text-xs text-purple-200 outline-none" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span class="text-purple-300">PROTEIN</span><span class="text-white">${totalP}g / ${tP}g (${pPct}%)</span></div>
+              <div class="w-full h-2.5 bg-black/70 rounded-full overflow-hidden border border-purple-500/30"><div class="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-400 violet-bar-glow" style="width:${pPct}%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span class="text-fuchsia-300">CALORIES</span><span class="text-white">${totalC} / ${tC} kcal (${cPct}%)</span></div>
+              <div class="w-full h-2.5 bg-black/70 rounded-full overflow-hidden border border-purple-500/30"><div class="h-full rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-400 violet-bar-glow" style="width:${cPct}%;"></div></div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold tracking-wider text-purple-300 uppercase">1-Tap Pure-Veg Presets (No Whey)</div>
+            <div class="grid grid-cols-2 gap-2">
+              ${VEG_PRESETS.map((f, idx) => `
+                <button type="button" data-action="add-preset-food" data-idx="${idx}" class="sm-card rounded-xl p-3 text-left hover:border-purple-400 active:scale-95 transition">
+                  <div class="text-xs font-bold text-white leading-snug">${esc(f.name)}</div>
+                  <div class="text-[11px] font-semibold mt-1"><span class="text-purple-300">${f.protein}g P</span> <span class="text-slate-500">•</span> <span class="text-slate-300">${f.calories} kcal</span></div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sm-card rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-bold text-purple-300 uppercase">+ Custom Food</div>
+            <input id="cf-name" type="text" placeholder="Food name" class="w-full bg-black/60 border border-purple-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="cf-p" type="number" step="0.5" inputmode="decimal" placeholder="Protein (g)" class="bg-black/60 border border-purple-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+              <input id="cf-c" type="number" inputmode="numeric" placeholder="Calories" class="bg-black/60 border border-purple-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            </div>
+            <button type="button" data-action="add-custom-food" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold">LOG MEAL (+10 XP)</button>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-slate-300 uppercase">Today's Food Log (${logs.length})</div>
+            ${logs.length === 0 ? `<div class="sm-card rounded-xl p-4 text-center text-xs text-slate-400">No meals logged yet.</div>` : logs.map((m, idx) => `
+              <div class="sm-card rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                <div><div class="text-sm font-bold text-white">${esc(m.name)}</div><div class="text-xs text-purple-300">${m.protein}g P • <span class="text-slate-300">${m.calories} kcal</span></div></div>
+                <button type="button" data-action="del-food" data-idx="${idx}" class="p-1.5 text-slate-400 hover:text-rose-400 text-xs">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderWeightSVG() {
+        if (state.weights.length < 2) {
+          return `<div class="h-32 flex items-center justify-center text-xs text-slate-400 bg-black/50 border border-purple-500/20 rounded-xl">Log at least 2 weights to see your trend chart</div>`;
+        }
+        const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date)).slice(-12);
+        const goalW = parseFloat(state.profile.goalWeight) || null;
+        const vals = sorted.map(w => w.weight); if (goalW) vals.push(goalW);
+        const minW = Math.min(...vals) - 1, maxW = Math.max(...vals) + 1, range = maxW - minW || 1;
+        const W = 400, H = 140, px = 28, py = 20;
+        const pts = sorted.map((w, i) => ({
+          x: px + (i / (sorted.length - 1)) * (W - px * 2),
+          y: H - py - ((w.weight - minW) / range) * (H - py * 2),
+          w: w.weight, d: w.date.slice(5)
+        }));
+        const line = pts.map(p => `${p.x},${p.y}`).join(' ');
+        const area = `${px},${H - py} ${line} ${pts[pts.length - 1].x},${H - py}`;
+        const goalY = goalW ? H - py - ((goalW - minW) / range) * (H - py * 2) : null;
+        return `
+          <div class="bg-black/55 border border-purple-500/25 rounded-xl p-2">
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 overflow-visible">
+              <defs><linearGradient id="smWGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a855f7" stop-opacity="0.4"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></linearGradient></defs>
+              ${goalY !== null ? `<line x1="${px}" y1="${goalY}" x2="${W - px}" y2="${goalY}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${W - px}" y="${goalY - 4}" text-anchor="end" fill="#fbbf24" font-size="8" font-weight="700">GOAL ${goalW}kg</text>` : ''}
+              <polygon points="${area}" fill="url(#smWGrad)"/>
+              <polyline points="${line}" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#0b0914" stroke="#c084fc" stroke-width="2"/><text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">${p.w}</text><text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="#94a3b8" font-size="8">${p.d}</text>`).join('')}
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderStatsTab() {
+        const today = getTodayStr();
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const doneDates = new Set(state.history.map(h => h.date));
+        const cardioDates = new Set(Object.keys(state.cardioLogs));
+
+        let cells = '';
+        for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const isW = doneDates.has(ds), isC = cardioDates.has(ds);
+          cells += `
+            <div class="h-8 flex flex-col items-center justify-center rounded-lg text-xs font-bold relative ${
+              isW ? 'bg-purple-500 text-white shadow-[0_0_10px_rgba(168,85,247,0.6)]' : ds === today ? 'border border-purple-400 text-purple-300' : 'text-slate-500'
+            }">
+              <span>${d}</span>
+              ${isC ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 absolute bottom-0.5"></span>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="sm-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-bold text-slate-400">TOTAL VOLUME</div>
+              <div class="font-display text-base font-extrabold text-purple-300 mt-0.5">${Math.round(state.totalVolumeKg || 0).toLocaleString()} kg</div>
+            </div>
+            <div class="sm-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-bold text-slate-400">CARDIO SESSIONS</div>
+              <div class="font-display text-base font-extrabold text-amber-300 mt-0.5">${Object.keys(state.cardioLogs).length}</div>
+            </div>
+            <div class="sm-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-bold text-slate-400">TOTAL PRS</div>
+              <div class="font-display text-base font-extrabold text-white mt-0.5">${state.totalPRs || 0}</div>
+            </div>
+            <div class="sm-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-bold text-slate-400">SHADOWS EXTRACTED</div>
+              <div class="font-display text-base font-extrabold text-fuchsia-300 mt-0.5">${state.shadows.length} / ${BOSSES.length}</div>
+            </div>
+          </div>
+
+          <div class="sm-card rounded-2xl p-4 space-y-3">
+            <h2 class="font-hud text-sm font-extrabold text-purple-300">BODY WEIGHT TREND (KG)</h2>
+            ${renderWeightSVG()}
+            <div class="grid grid-cols-12 gap-2">
+              <input id="w-date" type="date" value="${today}" class="col-span-5 bg-black/60 border border-purple-500/30 rounded-xl px-2 py-2 text-xs text-white outline-none" />
+              <input id="w-val" type="number" step="0.1" inputmode="decimal" placeholder="kg" class="col-span-4 bg-black/60 border border-purple-500/30 rounded-xl px-2 py-2 text-sm font-bold text-white outline-none" />
+              <button type="button" data-action="log-weight" class="col-span-3 rounded-xl bg-purple-600 text-white text-xs font-extrabold">LOG</button>
+            </div>
+          </div>
+
+          <div class="sm-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-hud text-xs font-extrabold text-purple-300">CALENDAR • ${months[calMonth]} ${calYear}</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-action="cal-prev" class="px-2.5 py-1 rounded-lg bg-black/60 border border-purple-500/30 text-xs text-purple-300">◀</button>
+                <button type="button" data-action="cal-next" class="px-2.5 py-1 rounded-lg bg-black/60 border border-purple-500/30 text-xs text-purple-300">▶</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500"><div>SU</div><div>MO</div><div>TU</div><div>WE</div><div>TH</div><div>FR</div><div>SA</div></div>
+            <div class="grid grid-cols-7 gap-1">${cells}</div>
+            <div class="text-center text-[10px] text-slate-400">Violet = Workout Cleared • Gold Dot = Cardio Done</div>
+          </div>
+        `;
+      }
+
+      function renderSystemTab() {
+        const dimVal = Math.max(30, Math.min(90, Number(media.dimmer) || 62));
+        return `
+          <div class="sm-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xs font-extrabold text-purple-300">HUNTER PROFILE</h2>
+              <span class="px-2 py-0.5 rounded bg-purple-600/25 border border-purple-400/50 text-[10px] font-bold text-purple-200">${getModeLabel(state.profile.goalMode)}</span>
+            </div>
+            <button type="button" data-action="open-edit-profile" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold">👑 EDIT HUNTER DETAILS</button>
+          </div>
+
+          <div class="sm-card rounded-2xl p-4 space-y-3">
+            <h3 class="font-display text-xs font-extrabold text-purple-300">🖼 WALLPAPER & AVATAR STUDIO</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="py-2.5 rounded-xl border border-amber-400/50 bg-amber-500/10 text-center text-[11px] font-bold text-amber-200 cursor-pointer">
+                👑 Upload Wallpaper<input id="sys-wp-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <label class="py-2.5 rounded-xl border border-purple-400/50 bg-purple-500/15 text-center text-[11px] font-bold text-purple-200 cursor-pointer">
+                👤 Upload Avatar<input id="sys-av-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div class="flex items-center justify-between bg-black/50 border border-purple-500/25 rounded-xl px-3 py-2.5">
+              <span class="text-xs font-semibold text-gray-200">Apply Wallpaper to Whole App</span>
+              <button type="button" data-action="toggle-whole-wp" class="px-3 py-1 rounded-lg text-[11px] font-extrabold ${media.applyWholeApp ? 'bg-purple-500 text-white' : 'bg-gray-800 text-gray-400'}">${media.applyWholeApp ? 'ON' : 'OFF'}</button>
+            </div>
+            <div class="bg-black/50 border border-purple-500/25 rounded-xl px-3 py-2.5 space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold"><span class="text-gray-200">Dark Overlay / Dimmer</span><span id="sys-dimmer-val" class="text-purple-300 font-bold">${dimVal}%</span></div>
+              <input id="sys-dimmer-slider" type="range" min="30" max="90" value="${dimVal}" class="w-full accent-purple-500 cursor-pointer" />
+            </div>
+            <button type="button" data-action="reset-media" class="w-full py-2 rounded-xl border border-gray-700 bg-black/40 text-xs font-bold text-gray-300">↻ Reset Images</button>
+          </div>
+
+          <div class="sm-card rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-display text-xs font-extrabold text-purple-300">SYSTEM CONTROLS & TESTERS</h3>
+            <button type="button" data-action="toggle-sound" class="w-full py-2.5 rounded-xl bg-black/50 border border-purple-500/30 text-xs font-bold text-gray-200">Sound Effects: ${state.soundOn ? 'ON 🔊' : 'OFF 🔇'}</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="sim-penalty" class="py-2 rounded-xl bg-red-500/15 border border-red-500/45 text-[11px] font-bold text-red-300">🚨 Test Penalty Mode</button>
+              <button type="button" data-action="sim-boss-dmg" class="py-2 rounded-xl bg-purple-500/15 border border-purple-400/45 text-[11px] font-bold text-purple-200">⚔️ +500kg Boss DMG</button>
+            </div>
+            <button type="button" data-action="export-json" class="w-full py-2.5 rounded-xl bg-purple-600/25 border border-purple-400/50 text-xs font-bold text-purple-200">⬇ Export Backup (JSON)</button>
+            <label class="block w-full py-2.5 rounded-xl bg-black/50 border border-purple-500/35 text-xs font-bold text-gray-200 text-center cursor-pointer">
+              ⬆ Import Backup (JSON)<input id="sys-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" data-action="confirm-reset" class="w-full py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/40 text-xs font-bold text-rose-400">⚠ Reset All App Data</button>
+          </div>
+        `;
+      }
+
+      function renderTab() {
+        const main = document.getElementById('main-content');
+        if (!main) return;
+        if (activeTab === 'quest') main.innerHTML = renderQuestTab();
+        else if (activeTab === 'raids') main.innerHTML = renderRaidsTab();
+        else if (activeTab === 'fuel') main.innerHTML = renderFuelTab();
+        else if (activeTab === 'stats') main.innerHTML = renderStatsTab();
+        else if (activeTab === 'system') main.innerHTML = renderSystemTab();
+
+        const wp = document.getElementById('sys-wp-input');
+        if (wp) wp.addEventListener('change', (e) => handleImageUpload('wallpaper', e));
+        const av = document.getElementById('sys-av-input');
+        if (av) av.addEventListener('change', (e) => handleImageUpload('avatar', e));
+        const imp = document.getElementById('sys-import-json');
+        if (imp) imp.addEventListener('change', handleImportJSON);
+        const dim = document.getElementById('sys-dimmer-slider');
+        if (dim) {
+          dim.addEventListener('input', (e) => {
+            media.dimmer = Number(e.target.value);
+            const l = document.getElementById('sys-dimmer-val'); if (l) l.textContent = `${media.dimmer}%`;
+            applyMediaUI();
+          });
+          dim.addEventListener('change', () => saveMedia());
+        }
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === tab;
+          btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
+            active ? 'text-purple-300 bg-purple-600/20 border border-purple-500/45' : 'text-slate-400 hover:text-gray-200 border border-transparent'
+          }`;
+        });
+      
