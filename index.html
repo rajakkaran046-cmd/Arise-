@@ -1466,8 +1466,13 @@
 
           <div class="space-y-2">
             <div class="text-xs font-bold tracking-wider text-purple-300 uppercase">1-Tap Pure-Veg Presets (No Whey)</div>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+  <button type="button" data-action="set-diet-filter" data-val="veg" class="py-1.5 rounded-xl text-xs font-bold border ${dietFilter === 'veg' ? 'bg-green-600/30 border-green-500 text-green-300' : 'bg-black/40 border-white/10 text-slate-400'}">🟢 PURE VEG</button>
+  <button type="button" data-action="set-diet-filter" data-val="nonveg" class="py-1.5 rounded-xl text-xs font-bold border ${dietFilter === 'nonveg' ? 'bg-red-600/30 border-red-500 text-red-300' : 'bg-black/40 border-white/10 text-slate-400'}">🔴 NON-VEG</button>
+</div>
+
             <div class="grid grid-cols-2 gap-2">
-              ${VEG_PRESETS.map((f, idx) => `
+              ${(dietFilter === 'veg' ? VEG_PRESETS : NON_VEG_PRESETS).map((f, idx) => `
                 <button type="button" data-action="add-preset-food" data-idx="${idx}" class="sm-card rounded-xl p-3 text-left hover:border-purple-400 active:scale-95 transition">
                   <div class="text-xs font-bold text-white leading-snug">${esc(f.name)}</div>
                   <div class="text-[11px] font-semibold mt-1"><span class="text-purple-300">${f.protein}g P</span> <span class="text-slate-500">•</span> <span class="text-slate-300">${f.calories} kcal</span></div>
@@ -1883,8 +1888,14 @@
             state.bossDamagePool = Math.max(0, state.bossDamagePool - boss.hp);
             saveState(); updateFrontPage(); renderTab(); triggerAriseAnimation(boss);
           }
+            else if (act === 'set-diet-filter') {
+  dietFilter = btn.getAttribute('data-val');
+  renderTab();
+            }
+              
           else if (act === 'add-preset-food') {
-            const f = VEG_PRESETS[Number(btn.getAttribute('data-idx'))];
+            const f = (dietFilter === 'veg' ? VEG_PRESETS : NON_VEG_PRESETS)[Number(btn.getAttribute('data-idx'))];
+
             if (!f) return;
             if (!state.diet[selectedDietDate]) state.diet[selectedDietDate] = [];
             state.diet[selectedDietDate].push({ id: Date.now(), name: f.name, protein: f.protein, calories: f.calories });
