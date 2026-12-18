@@ -605,6 +605,16 @@
         { name: '50g Oats + Milk', protein: 13, calories: 280 },
         { name: '1 Tbsp Peanut Butter', protein: 4, calories: 95 }
       ];
+      const NON_VEG_PRESETS = [
+  { name: '2 Whole Eggs (Boiled)', protein: 12, calories: 155 },
+  { name: '4 Egg Whites', protein: 14, calories: 68 },
+  { name: '3 Egg Omelette', protein: 18, calories: 250 },
+  { name: '100g Chicken Breast', protein: 31, calories: 165 },
+  { name: '150g Chicken Curry', protein: 28, calories: 280 },
+  { name: '100g Fish (Grilled/Curry)', protein: 22, calories: 180 },
+  { name: '1 Scoop Whey Protein', protein: 24, calories: 120 }
+];
+      
 
       function makeEx(name) {
         return {
@@ -862,6 +872,7 @@
       let activeTab = 'quest';
       let selectedDay = getCurrentDayKey();
       let selectedDietDate = getTodayStr();
+      let dietFilter = 'veg';
       let calMonth = new Date().getMonth();
       let calYear = new Date().getFullYear();
       let openNotes = {};
